@@ -12,11 +12,13 @@ from conflict_detector import detect_conflicts
 app = FastAPI(title="FixFlow API")
 
 
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://fix-flow-lilac.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -84,7 +86,7 @@ def find_resolved_unclear_points(unclear_points, answers):
                     break
 
             match = re.search(
-                r"term ['\"]([^'\"]+)['\"]",
+                r"""term ['"]([^'"]+)['"]""",
                 unclear_lower
             )
 
